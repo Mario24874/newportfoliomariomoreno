@@ -165,13 +165,14 @@ export const translations = {
         },
         btuCalculator: {
           name: 'BTU Calculator',
-          description: 'Calculate the BTUs needed to cool any space with air conditioning equipment. Essential tool for technicians and users.',
+          description: 'Find out how much air conditioning a room needs. It has a quick calculation and a step-by-step specific one (walls, roof, windows, people and the climate of 119 cities), based on the ASHRAE method with the sources in plain view.',
           category: 'Tools',
           features: [
-            'Precise BTU calculation',
-            'Intuitive interface',
-            'Multiple units of measurement',
-            'Recommendation guide'
+            'Quick calculation and room-by-room specific calculation',
+            'Climate data for 119 cities (12 in Venezuela)',
+            'Regional materials: block, brick, concrete slab roof, zinc, tile',
+            'Summary of your data and the recommended commercial unit',
+            'Spanish and English, with the source of every figure'
           ]
         }
       }
@@ -550,13 +551,14 @@ export const translations = {
         },
         btuCalculator: {
           name: 'Calculadora BTU',
-          description: 'Calcula los BTUs necesarios para enfriar cualquier espacio con equipos de aire acondicionado. Herramienta esencial para técnicos y usuarios.',
+          description: 'Averigua cuánto aire acondicionado necesita un cuarto. Tiene un cálculo rápido y un cálculo específico paso a paso (paredes, techo, ventanas, personas y el clima de 119 ciudades), basado en el método de ASHRAE y con las fuentes a la vista.',
           category: 'Herramientas',
           features: [
-            'Cálculo preciso de BTU',
-            'Interfaz intuitiva',
-            'Múltiples unidades de medida',
-            'Guía de recomendaciones'
+            'Cálculo rápido y cálculo específico por cuarto',
+            'Clima de 119 ciudades (12 de Venezuela)',
+            'Materiales de la región: bloque, ladrillo, platabanda, zinc, teja',
+            'Resumen de tus datos y equipo comercial recomendado',
+            'Español e inglés, con la fuente de cada cifra'
           ]
         }
       }

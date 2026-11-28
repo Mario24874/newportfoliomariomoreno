@@ -11,8 +11,9 @@ interface AppData {
   name: string;
   description: string;
   icon: string;
-  rating: number;
-  downloads: string;
+  /** Solo si hay un dato real (de la tienda o de un contador propio): no se inventa. */
+  rating?: number;
+  downloads?: string;
   category: string;
   technologies: React.ComponentType<{ className?: string }>[];
   features: string[];
@@ -61,13 +62,11 @@ const MobileAppsSection: React.FC = () => {
       id: 'btu-calculator',
       name: t.mobileApps.apps.btuCalculator.name,
       description: t.mobileApps.apps.btuCalculator.description,
-      icon: '❄️',
-      rating: 4.9,
-      downloads: '15K+',
+      icon: '/images/logo_calculadora_btu.png',
       category: t.mobileApps.apps.btuCalculator.category,
       technologies: [SiReact, SiTypescript],
       features: t.mobileApps.apps.btuCalculator.features,
-      expoAndroidUrl: 'https://expo.dev/accounts/mario24874/projects/calculadora-btu/builds/ff5bd940-a3fb-40cd-958d-dd51c03da4c9',
+      apkUrl: '/downloads/calculadoraBTU.apk?v=2.1.2',
       status: 'available'
     }
   ];
@@ -154,21 +153,25 @@ const MobileAppsSection: React.FC = () => {
                 <div className={`px-6 py-3 flex items-center justify-between ${
                   isDarkMode ? 'bg-gray-700' : 'bg-gray-50'
                 }`}>
-                  <div className="flex items-center space-x-1">
-                    <FaStar className="w-4 h-4 text-yellow-500" />
-                    <span className={`text-sm font-medium ${
-                      isDarkMode ? 'text-gray-200' : 'text-gray-700'
-                    }`}>{app.rating}</span>
-                  </div>
-                  <div className="flex items-center space-x-1">
-                    <FaDownload className={`w-4 h-4 ${
-                      isDarkMode ? 'text-gray-400' : 'text-gray-500'
-                    }`} />
-                    <span className={`text-sm ${
-                      isDarkMode ? 'text-gray-300' : 'text-gray-600'
-                    }`}>{app.downloads}</span>
-                  </div>
-                  <div className="flex items-center space-x-2">
+                  {app.rating !== undefined && (
+                    <div className="flex items-center space-x-1">
+                      <FaStar className="w-4 h-4 text-yellow-500" />
+                      <span className={`text-sm font-medium ${
+                        isDarkMode ? 'text-gray-200' : 'text-gray-700'
+                      }`}>{app.rating}</span>
+                    </div>
+                  )}
+                  {app.downloads !== undefined && (
+                    <div className="flex items-center space-x-1">
+                      <FaDownload className={`w-4 h-4 ${
+                        isDarkMode ? 'text-gray-400' : 'text-gray-500'
+                      }`} />
+                      <span className={`text-sm ${
+                        isDarkMode ? 'text-gray-300' : 'text-gray-600'
+                      }`}>{app.downloads}</span>
+                    </div>
+                  )}
+                  <div className="ml-auto flex items-center space-x-2">
                     {app.technologies.map((Tech, techIndex) => (
                       <Tech
                         key={techIndex}

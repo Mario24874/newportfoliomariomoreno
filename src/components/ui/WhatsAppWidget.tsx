@@ -14,9 +14,10 @@ interface Message {
 }
 
 // Cara de la mascota «Dev» (sprite pixel art); tamaños exactos para que se vea nítida.
+// `?v=2`: Cloudflare guardó una respuesta HTML falsa para la dirección sin versión (se pidió antes de terminar el despliegue); subir el número si el sprite cambia.
 const DevFace: React.FC<{ size: 32 | 48 }> = ({ size }) => (
   <img
-    src={`/images/dev/dev-cara-${size}.png`}
+    src={`/images/dev/dev-cara-${size}.png?v=2`}
     width={size}
     height={size}
     alt=""

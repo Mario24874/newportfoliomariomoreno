@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { FaWhatsapp, FaTimes, FaPaperPlane, FaRobot, FaUser } from 'react-icons/fa';
+import { FaWhatsapp, FaTimes, FaPaperPlane, FaUser } from 'react-icons/fa';
 import { motion, AnimatePresence } from 'framer-motion';
 import { sendChatMessage, isN8nConfigured } from '@/api/n8n';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -12,6 +12,22 @@ interface Message {
   sender: 'user' | 'ai';
   timestamp: Date;
 }
+
+// Cara de la mascota «Dev» (sprite pixel art); tamaños exactos para que se vea nítida.
+const DevFace: React.FC<{ size: 32 | 48 }> = ({ size }) => (
+  <img
+    src={`/images/dev/dev-cara-${size}.png`}
+    width={size}
+    height={size}
+    alt=""
+    aria-hidden="true"
+    draggable={false}
+    style={{ imageRendering: 'pixelated' }}
+  />
+);
+
+// Evento global para abrir el chat desde otras secciones (p. ej. «Discutir tu Proyecto»).
+export const OPEN_DEV_CHAT_EVENT = 'open-dev-chat';
 
 interface WhatsAppWidgetProps {
   phoneNumber: string;
@@ -91,6 +107,13 @@ const WhatsAppWidget: React.FC<WhatsAppWidgetProps> = ({
   useEffect(() => {
     scrollToBottom();
   }, [messages, isTyping]);
+
+  // Abrir el chat desde fuera del widget
+  useEffect(() => {
+    const open = () => setIsOpen(true);
+    window.addEventListener(OPEN_DEV_CHAT_EVENT, open);
+    return () => window.removeEventListener(OPEN_DEV_CHAT_EVENT, open);
+  }, []);
 
   // Focus input when opened
   useEffect(() => {
@@ -213,8 +236,8 @@ const WhatsAppWidget: React.FC<WhatsAppWidgetProps> = ({
           onClick={() => setIsOpen(!isOpen)}
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
-          className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white p-4 rounded-full shadow-2xl transition-all duration-300"
-          aria-label={isOpen ? "Close AI Chat" : "Open AI Chat"}
+          className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white p-2 rounded-full shadow-2xl transition-all duration-300"
+          aria-label={isOpen ? "Close Dev chat" : "Open Dev chat, the portfolio assistant"}
         >
           <AnimatePresence mode="wait">
             {isOpen ? (
@@ -225,7 +248,7 @@ const WhatsAppWidget: React.FC<WhatsAppWidgetProps> = ({
                 exit={{ rotate: 180, opacity: 0 }}
                 transition={{ duration: 0.2 }}
               >
-                <FaTimes className="w-6 h-6" />
+                <div className="w-12 h-12 flex items-center justify-center"><FaTimes className="w-6 h-6" /></div>
               </motion.div>
             ) : (
               <motion.div
@@ -235,7 +258,7 @@ const WhatsAppWidget: React.FC<WhatsAppWidgetProps> = ({
                 exit={{ rotate: -180, opacity: 0 }}
                 transition={{ duration: 0.2 }}
               >
-                <FaRobot className="w-6 h-6" />
+                <DevFace size={48} />
               </motion.div>
             )}
           </AnimatePresence>
@@ -267,8 +290,8 @@ const WhatsAppWidget: React.FC<WhatsAppWidgetProps> = ({
             <div className="bg-gradient-to-r from-blue-500 to-purple-600 text-white p-4 flex items-center justify-between">
               <div className="flex items-center space-x-3">
                 <div className="relative">
-                  <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
-                    <FaRobot className="w-6 h-6 text-white" />
+                  <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm" role="img" aria-label="Dev, asistente del portafolio">
+                    <DevFace size={48} />
                   </div>
                   {connectionStatus === 'online' && (
                     <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-green-400 rounded-full border-2 border-white" />
@@ -325,7 +348,7 @@ const WhatsAppWidget: React.FC<WhatsAppWidgetProps> = ({
                           ? 'bg-gray-600 text-white'
                           : 'bg-gray-400 text-white'
                     }`}>
-                      {msg.sender === 'ai' ? <FaRobot className="w-4 h-4" /> : <FaUser className="w-4 h-4" />}
+                      {msg.sender === 'ai' ? <DevFace size={32} /> : <FaUser className="w-4 h-4" />}
                     </div>
 
                     {/* Message Bubble */}
@@ -360,7 +383,7 @@ const WhatsAppWidget: React.FC<WhatsAppWidgetProps> = ({
                       className="flex items-start space-x-2"
                     >
                       <div className="w-8 h-8 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 text-white flex items-center justify-center">
-                        <FaRobot className="w-4 h-4" />
+                        <DevFace size={32} />
                       </div>
                       <div className={`px-3 py-2 rounded-lg ${
                         isDarkMode

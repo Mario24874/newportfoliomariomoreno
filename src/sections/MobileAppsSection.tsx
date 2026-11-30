@@ -304,7 +304,10 @@ const MobileAppsSection: React.FC = () => {
             <p className="text-purple-100 mb-6 max-w-2xl mx-auto text-lg">
               {t.mobileApps.customAppDescription}
             </p>
-            <button className="bg-white text-purple-600 px-8 py-3 rounded-xl font-semibold hover:bg-gray-100 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105">
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event('open-dev-chat'))}
+              className="bg-white text-purple-600 px-8 py-3 rounded-xl font-semibold hover:bg-gray-100 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105">
               {t.mobileApps.discussProject}
             </button>
           </div>

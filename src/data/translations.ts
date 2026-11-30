@@ -348,7 +348,7 @@ export const translations = {
       }
     },
     chatbot: {
-      title: 'AI Assistant',
+      title: 'Dev',
       subtitle: 'Powered by AI automation',
       placeholder: 'Type your message...',
       send: 'Send',
@@ -734,7 +734,7 @@ export const translations = {
       }
     },
     chatbot: {
-      title: 'Asistente IA',
+      title: 'Dev',
       subtitle: 'Potenciado por automatización IA',
       placeholder: 'Escribe tu mensaje...',
       send: 'Enviar',

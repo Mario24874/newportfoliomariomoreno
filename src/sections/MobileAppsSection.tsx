@@ -36,13 +36,11 @@ const MobileAppsSection: React.FC = () => {
       name: t.mobileApps.apps.urbanDriveApp.name,
       description: t.mobileApps.apps.urbanDriveApp.description,
       icon: '/images/UrbanDrive.png',
-      rating: 4.8,
-      downloads: '10K+',
       category: t.mobileApps.apps.urbanDriveApp.category,
       technologies: [SiReact, SiTypescript],
       features: t.mobileApps.apps.urbanDriveApp.features,
       isPWA: true,
-      pwaUrl: 'https://urban-drive-master.netlify.app',
+      pwaUrl: 'https://urbandrive.cloud/',
       status: 'available'
     },
     {

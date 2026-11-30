@@ -71,7 +71,7 @@ export const translations = {
         },
         urbanDrive: {
           title: 'UrbanDrive',
-          description: 'Created a cross-platform mobile application for enterprise task management using React Native. Features include real-time collaboration, notifications, and offline capabilities.'
+          description: 'Web and mobile (PWA) application for urban drivers and fleet control: real-time location sharing, interactive maps, internal messaging, contact invitations and subscription plans (card payments with Stripe, bank transfer and coupons) with an admin portal. Built on Firebase (Auth, Firestore, Storage, Messaging) plus a custom Node.js service for payments and notifications, with automated tests for the security rules.'
         },
         eduManager: {
           title: 'EduManager',
@@ -79,7 +79,7 @@ export const translations = {
         },
         blogIT: {
           title: 'BlogIT',
-          description: 'Modern blog platform with AI-powered content generation and automatic SEO optimization.'
+          description: 'Technology blog with articles on AI, mobile and web development: Google sign-in and comments (Firebase), read-aloud for articles, a contact form and SEO metadata. Deployed on Netlify.'
         },
         nextCodeSolutions: {
           title: 'Next Code Solutions',
@@ -457,7 +457,7 @@ export const translations = {
         },
         urbanDrive: {
           title: 'UrbanDrive',
-          description: 'Creamos una aplicación móvil multiplataforma para gestión de tareas empresariales usando React Native. Las características incluyen colaboración en tiempo real, notificaciones y capacidades offline.'
+          description: 'Aplicación web y móvil (PWA) para conductores urbanos y control de flotas: ubicación en tiempo real, mapas interactivos, mensajería interna, invitaciones entre contactos y planes de suscripción (pago con tarjeta por Stripe, transferencia bancaria y cupones) con portal de administración. Construida sobre Firebase (Auth, Firestore, Storage, Messaging) más un servicio propio en Node.js para pagos y notificaciones, con pruebas automáticas de las reglas de seguridad.'
         },
         eduManager: {
           title: 'EduManager',
@@ -465,7 +465,7 @@ export const translations = {
         },
         blogIT: {
           title: 'BlogIT',
-          description: 'Plataforma de blog moderna con generación de contenido impulsada por IA y optimización SEO automática.'
+          description: 'Blog de tecnología con artículos sobre IA y desarrollo móvil y web: inicio de sesión con Google y comentarios (Firebase), lectura en voz alta de los artículos, formulario de contacto y metadatos SEO. Publicado en Netlify.'
         },
         nextCodeSolutions: {
           title: 'Next Code Solutions',
